@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.database.connection import engine, Base
+from app.routers.auth import router as auth_router
 
 # Import models so SQLAlchemy knows about the tables
 from app.models.models import User, Subject, Topic
@@ -14,6 +15,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.include_router(auth_router)
 
 @app.on_event("startup")
 def create_database_tables():
