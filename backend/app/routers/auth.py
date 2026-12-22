@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 from app.database.connection import SessionLocal
 from app.schemas.auth import UserRegister, UserLogin
 from app.services.auth import register_user, login_user, create_access_token
-
+from app.core.security import get_current_user
+from app.core.permissions import require_admin
 
 router = APIRouter(
     prefix="/auth",
@@ -60,4 +61,26 @@ def login(
             "email": user.email,
             "role": user.role
         }
+    }
+    
+@router.get("/me")
+def get_my_profile(
+    current_user = Depends(get_current_user)
+):
+    return {
+        "id": current_user.id,
+        "full_name": current_user.full_name,
+        "email": current_user.email,
+        "role": current_user.role,
+        "created_at": current_user.created_at
+    }
+    
+@router.get("/admin-test")
+def admin_test(
+    current_user = Depends(require_admin)
+):
+    return {
+        "message": "Welcome, Admin!",
+        "user": current_user.full_name,
+        "role": current_user.role
     }
