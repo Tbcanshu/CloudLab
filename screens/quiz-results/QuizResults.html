@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results — CloudLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e971cce1555f8a2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-periwinkle': '#5969E8',
+        'deep-navy': '#202C55',
+        'lavender-bg': '#F6F7FF',
+        'surface-white': '#FFFFFF',
+        'secondary-purple': '#9275DE',
+        'teal': '#42B5A0',
+        'soft-orange': '#F0AD63',
+        'main-text': '#26324B',
+        'secondary-text': '#77819A',
+        'light-primary': '#4050CF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DFE0FF',
+        'light-on-primary-container': '#00169C',
+        'light-secondary': '#684BB2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9DDFF',
+        'light-on-secondary-container': '#391581',
+        'light-tertiary': '#006B5C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B6FFED',
+        'light-on-tertiary-container': '#00382F',
+        'light-warning-container': '#FFEEE0',
+        'light-on-warning-container': '#492900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F6F7FF',
+        'light-surface-container-low': '#F1EFFF',
+        'light-surface-container': '#EFF0FF',
+        'light-surface-container-high': '#E2E1F3',
+        'light-on-surface': '#26324B',
+        'light-on-surface-variant': '#515C88',
+        'light-outline': '#8F8FA0',
+        'light-outline-variant': '#E2E1F3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant px-gutter-md sm:px-gutter-xl py-4">
+      <div class="max-w-4xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">CloudLab</span>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Data Structures Mastery Quiz</span>
+      </div>
+    </header>
+
+    <!-- Results Card -->
+    <main class="flex-1 flex items-center justify-center p-gutter-md sm:p-gutter-xl">
+      <section class="w-full max-w-2xl bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-16 h-16 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[34px]" aria-hidden="true">emoji_events</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-deep-navy" data-design-text-token="headline-lg">Great work, Amara!</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            You completed the Data Structures Mastery Quiz with a strong understanding of core concepts.
+          </p>
+        </div>
+
+        <!-- Score Visualisation -->
+        <div class="w-full bg-light-surface-container-low rounded-xl p-gutter-lg border border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center">
+          <div class="flex flex-col items-center justify-center gap-1">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Final Score</span>
+            <span class="font-headline text-display-lg text-deep-navy tabular-nums" data-design-text-token="display-lg">9 / 10</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Accuracy</span>
+              <span class="font-headline text-headline-md text-light-tertiary tabular-nums" data-design-text-token="headline-md">90%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-light-surface border border-light-outline-variant overflow-hidden">
+              <div class="h-full bg-teal rounded-full" style="width: 90%;"></div>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-left" data-design-text-token="body-sm">9 correct · 1 to review</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-gutter-md pt-gutter-xs">
+          <a href="../topic-details/TopicDetails.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-gutter-xl py-3 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Return to Topic</span>
+          </a>
+          <a href="../my-performance/MyPerformance.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-gutter-xl py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-indigo-periwinkle transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg">Review Performance</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

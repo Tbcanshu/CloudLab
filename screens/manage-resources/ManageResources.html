@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Learning Resources — CloudLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e971cce1555f8a2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-periwinkle': '#5969E8',
+        'deep-navy': '#202C55',
+        'lavender-bg': '#F6F7FF',
+        'surface-white': '#FFFFFF',
+        'secondary-purple': '#9275DE',
+        'teal': '#42B5A0',
+        'soft-orange': '#F0AD63',
+        'main-text': '#26324B',
+        'secondary-text': '#77819A',
+        'light-primary': '#4050CF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DFE0FF',
+        'light-on-primary-container': '#00169C',
+        'light-secondary': '#684BB2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9DDFF',
+        'light-on-secondary-container': '#391581',
+        'light-tertiary': '#006B5C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B6FFED',
+        'light-on-tertiary-container': '#00382F',
+        'light-warning-container': '#FFEEE0',
+        'light-on-warning-container': '#492900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F6F7FF',
+        'light-surface-container-low': '#F1EFFF',
+        'light-surface-container': '#EFF0FF',
+        'light-surface-container-high': '#E2E1F3',
+        'light-on-surface': '#26324B',
+        'light-on-surface-variant': '#515C88',
+        'light-outline': '#8F8FA0',
+        'light-outline-variant': '#E2E1F3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-3 bg-light-surface border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-deep-navy text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <span class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">CloudLab Admin</span>
+      </div>
+      <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-md text-light-primary">Overview</a>
+    </header>
+
+    <!-- Admin Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-light-surface border-r border-light-outline-variant p-gutter-lg min-h-screen sticky top-0">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-deep-navy text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <span class="font-headline text-headline-sm text-deep-navy block" data-design-text-token="headline-sm">CloudLab</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Administrator navigation" class="flex flex-col gap-1.5">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../manage-subjects/ManageSubjects.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg">Manage Subjects</span>
+          </a>
+          <a href="../manage-topics/ManageTopics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">topic</span>
+            <span data-design-text-token="label-lg">Manage Topics</span>
+          </a>
+          <a href="../manage-quizzes/ManageQuizzes.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg">Manage Quizzes</span>
+          </a>
+          <a href="../manage-questions/ManageQuestions.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_center</span>
+            <span data-design-text-token="label-lg">Manage Questions</span>
+          </a>
+          <a href="../manage-resources/ManageResources.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Learning Resources</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">SM</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dr. S. Mensah</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Administrator</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-deep-navy" data-design-text-token="headline-lg">Manage Learning Resources</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Upload revision guides, lecture slides, and worksheets for student topics.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md shrink-0" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_done</span>
+            Encrypted Cloud Storage
+          </span>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-gutter-lg items-start">
+          <!-- Upload Form (2 cols) -->
+          <section class="lg:col-span-2 bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Upload New Resource</h2>
+            <form class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Resource Title</span>
+                <input type="text" placeholder="e.g. Arrays &amp; Linked Lists Guide" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant font-body text-body-md">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Description</span>
+                <textarea rows="2" placeholder="Brief summary of the material..." class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant font-body text-body-md"></textarea>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Subject</span>
+                  <select class="w-full px-3 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md bg-light-surface">
+                    <option>Computer Science</option>
+                    <option>Computer Networking</option>
+                    <option>Database Management Systems</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-md text-deep-navy" data-design-text-token="label-md">Topic</span>
+                  <select class="w-full px-3 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md bg-light-surface">
+                    <option>Data Structures</option>
+                    <option>Introduction to Programming</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- File Upload Dropzone -->
+              <label class="border-2 border-dashed border-light-primary rounded-xl bg-light-surface-container-low p-gutter-lg flex flex-col items-center text-center gap-2 cursor-pointer hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-light-primary text-[32px]" aria-hidden="true">cloud_upload</span>
+                <span class="font-label text-label-lg text-deep-navy" data-design-text-token="label-lg">Choose a file or drag &amp; drop</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Supported formats: PDF, DOC, DOCX, PPT, PPTX</span>
+                <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="sr-only">
+              </label>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-indigo-periwinkle transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg">Upload Resource</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Existing Resources List (3 cols) -->
+          <section class="lg:col-span-3 bg-light-surface rounded-xl border border-light-outline-variant overflow-x-auto shadow-sm">
+            <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Uploaded Resources</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Stored securely in cloud storage</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Resource &amp; File</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Format</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 text-right font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Action</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-dim">
+                  <td class="px-gutter-lg py-4">
+                    <p class="font-title text-title-md text-deep-navy" data-design-text-token="title-md">Arrays &amp; Linked Lists Guide</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">cs_data_structures_notes.pdf</p>
+                  </td>
+                  <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">PDF</span></td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-md">Delete</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-dim">
+                  <td class="px-gutter-lg py-4">
+                    <p class="font-title text-title-md text-deep-navy" data-design-text-token="title-md">Trees &amp; Graphs Lecture Slides</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">trees_graphs_lecture04.pptx</p>
+                  </td>
+                  <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-sm bg-light-warning-container text-light-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">PPTX</span></td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-md">Delete</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-dim">
+                  <td class="px-gutter-lg py-4">
+                    <p class="font-title text-title-md text-deep-navy" data-design-text-token="title-md">Stack &amp; Queue Practice Sheet</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">stack_queue_worksheet.docx</p>
+                  </td>
+                  <td class="px-gutter-lg py-4"><span class="px-2.5 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">DOCX</span></td>
+                  <td class="px-gutter-lg py-4 text-right">
+                    <button type="button" class="px-3 py-1.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-md">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
