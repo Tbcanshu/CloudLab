@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CloudLab | Learning Hub</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ===================================== -->
+    <!-- NAVIGATION -->
+    <!-- ===================================== -->
+
+    <header class="navbar">
+      <h1>CloudLab</h1>
+
+      <span>Exam Revision and Learning Resource Hub</span>
+
+      <button id="logoutBtn" class="hidden" type="button" onclick="logout()">
+        Logout
+      </button>
+    </header>
+
+    <main class="container">
+      <!-- ===================================== -->
+      <!-- LOGIN SECTION -->
+      <!-- ===================================== -->
+
+      <section id="loginSection" class="panel login-panel">
+        <h2>Welcome Back</h2>
+
+        <p>Sign in to continue learning.</p>
+
+        <form id="loginForm">
+          <label for="email">Email Address</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="password">Password</label>
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+          />
+
+          <button type="submit">Login</button>
+
+          <p id="loginMessage"></p>
+        </form>
+
+        <hr />
+
+        <p>Don't have an account?</p>
+
+        <button type="button" onclick="showRegister()">
+          Create Student Account
+        </button>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- REGISTRATION SECTION -->
+      <!-- ===================================== -->
+
+      <section id="registerSection" class="panel login-panel hidden">
+        <h2>Create Student Account</h2>
+
+        <p>Join CloudLab and start learning.</p>
+
+        <form id="registerForm">
+          <label for="regName">Full Name</label>
+
+          <input
+            type="text"
+            id="regName"
+            placeholder="Enter your full name"
+            required
+            minlength="2"
+            maxlength="100"
+          />
+
+          <label for="regEmail">Email Address</label>
+
+          <input
+            type="email"
+            id="regEmail"
+            placeholder="Enter your email"
+            required
+          />
+
+          <label for="regPassword">Password</label>
+
+          <input
+            type="password"
+            id="regPassword"
+            placeholder="Minimum 8 characters"
+            required
+            minlength="8"
+            maxlength="128"
+          />
+
+          <button type="submit">Register</button>
+
+          <p id="registerMessage"></p>
+        </form>
+
+        <button type="button" onclick="showLogin()">Back to Login</button>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- MAIN DASHBOARD -->
+      <!-- ===================================== -->
+
+      <section id="dashboardSection" class="hidden">
+        <div class="welcome">
+          <h2 id="welcomeMessage">Welcome!</h2>
+
+          <p id="roleMessage"></p>
+        </div>
+
+        <!-- ===================================== -->
+        <!-- DASHBOARD CARDS -->
+        <!-- ===================================== -->
+
+        <div class="dashboard-grid">
+          <!-- SUBJECTS -->
+
+          <div class="panel">
+            <h3>Subjects</h3>
+
+            <p>Explore your learning subjects and topics.</p>
+
+            <button type="button" onclick="loadSubjects()">
+              View Subjects
+            </button>
+
+            <div id="subjectsList"></div>
+          </div>
+
+          <!-- QUIZZES -->
+
+          <div class="panel">
+            <h3>Quizzes</h3>
+
+            <p>Practise and test your knowledge.</p>
+
+            <button type="button" onclick="loadQuizzes()">View Quizzes</button>
+
+            <div id="quizzesList"></div>
+          </div>
+
+          <!-- PERFORMANCE -->
+
+          <div class="panel">
+            <h3>My Performance</h3>
+
+            <p>Review your previous quiz attempts.</p>
+
+            <button type="button" onclick="loadAttempts()">
+              View Attempts
+            </button>
+
+            <div id="attemptsList"></div>
+          </div>
+        </div>
+
+        <!-- ===================================== -->
+        <!-- QUIZ TAKING SECTION -->
+        <!-- ===================================== -->
+
+        <section id="quizSection" class="panel hidden">
+          <h2 id="quizTitle">Take Quiz</h2>
+
+          <form id="quizForm">
+            <div id="questionsContainer"></div>
+
+            <button type="submit">Submit Answers</button>
+          </form>
+
+          <div id="quizResult"></div>
+
+          <button
+            type="button"
+            onclick="
+              document.getElementById('quizSection').classList.add('hidden')
+            "
+          >
+            Close Quiz
+          </button>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- ADMINISTRATOR MANAGEMENT -->
+        <!-- ===================================== -->
+
+        <section id="adminSection" class="panel hidden">
+          <h2>Administrator Management</h2>
+
+          <p>Manage CloudLab learning content.</p>
+
+          <div class="dashboard-grid">
+            <!-- ===================================== -->
+            <!-- CREATE SUBJECT -->
+            <!-- ===================================== -->
+
+            <div class="panel">
+              <h3>Create Subject</h3>
+
+              <form id="subjectForm">
+                <label for="subjectName"> Subject Name </label>
+
+                <input
+                  type="text"
+                  id="subjectName"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                />
+
+                <label for="subjectDescription"> Description </label>
+
+                <textarea
+                  id="subjectDescription"
+                  placeholder="Enter subject description"
+                ></textarea>
+
+                <button type="submit">Add Subject</button>
+              </form>
+
+              <p id="subjectMessage"></p>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- CREATE TOPIC -->
+            <!-- ===================================== -->
+
+            <div class="panel">
+              <h3>Create Topic</h3>
+
+              <form id="topicForm">
+                <label for="topicName"> Topic Name </label>
+
+                <input
+                  type="text"
+                  id="topicName"
+                  required
+                  minlength="2"
+                  maxlength="100"
+                />
+
+                <label for="topicDescription"> Description </label>
+
+                <textarea
+                  id="topicDescription"
+                  placeholder="Enter topic description"
+                ></textarea>
+
+                <label for="topicSubjectId"> Select Subject </label>
+
+                <select id="topicSubjectId" required>
+                  <option value="">Loading subjects...</option>
+                </select>
+
+                <button type="submit">Add Topic</button>
+              </form>
+
+              <p id="topicMessage"></p>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- CREATE QUIZ -->
+            <!-- ===================================== -->
+
+            <div class="panel">
+              <h3>Create Quiz</h3>
+
+              <form id="quizFormAdmin">
+                <label for="quizTitleInput"> Quiz Title </label>
+
+                <input
+                  type="text"
+                  id="quizTitleInput"
+                  required
+                  minlength="2"
+                  maxlength="200"
+                />
+
+                <label for="quizDescription"> Description </label>
+
+                <textarea
+                  id="quizDescription"
+                  placeholder="Enter quiz description"
+                ></textarea>
+
+                <label for="quizSubjectSelect"> Select Subject </label>
+
+                <select id="quizSubjectSelect" required>
+                  <option value="">Choose a subject</option>
+                </select>
+
+                <label for="quizTopicId"> Select Topic </label>
+
+                <select id="quizTopicId" required disabled>
+                  <option value="">Select a subject first</option>
+                </select>
+
+                <button type="submit">Add Quiz</button>
+              </form>
+
+              <p id="quizMessage"></p>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- UPLOAD LEARNING RESOURCE -->
+            <!-- ===================================== -->
+
+            <div class="panel">
+              <h3>Upload Learning Resource</h3>
+
+              <p>Upload PDF, Word or PowerPoint learning materials.</p>
+
+              <form id="resourceForm">
+                <label for="resourceTitle"> Resource Title </label>
+
+                <input
+                  type="text"
+                  id="resourceTitle"
+                  required
+                  minlength="2"
+                  maxlength="200"
+                />
+
+                <label for="resourceDescription"> Description </label>
+
+                <textarea
+                  id="resourceDescription"
+                  placeholder="Enter resource description"
+                ></textarea>
+
+                <label for="resourceTopicId"> Select Topic </label>
+
+                <select id="resourceTopicId" required>
+                  <option value="">Choose a topic</option>
+                </select>
+
+                <label for="resourceFile"> Choose File </label>
+
+                <input
+                  type="file"
+                  id="resourceFile"
+                  accept=".pdf,.doc,.docx,.ppt,.pptx"
+                  required
+                />
+
+                <button type="submit">Upload Resource</button>
+              </form>
+
+              <p id="resourceMessage"></p>
+            </div>
+
+            <!-- ===================================== -->
+            <!-- ADD QUIZ QUESTION -->
+            <!-- ===================================== -->
+
+            <div class="panel">
+              <h3>Add Quiz Question</h3>
+
+              <form id="questionForm">
+                <label for="questionQuizId"> Select Quiz </label>
+
+                <select id="questionQuizId" required>
+                  <option value="">Choose a quiz</option>
+                </select>
+
+                <label for="questionText"> Question </label>
+
+                <textarea
+                  id="questionText"
+                  required
+                  minlength="5"
+                  placeholder="Enter your question"
+                ></textarea>
+
+                <label for="questionOptions"> Options (one per line) </label>
+
+                <textarea
+                  id="questionOptions"
+                  required
+                  placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"
+                ></textarea>
+
+                <label for="correctAnswer"> Correct Answer </label>
+
+                <input
+                  type="text"
+                  id="correctAnswer"
+                  required
+                  placeholder="Enter the exact correct option"
+                />
+
+                <label for="questionExplanation"> Explanation </label>
+
+                <textarea
+                  id="questionExplanation"
+                  placeholder="Explain why this answer is correct"
+                ></textarea>
+
+                <button type="submit">Add Question</button>
+              </form>
+
+              <p id="questionMessage"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- DASHBOARD MESSAGES -->
+        <!-- ===================================== -->
+
+        <p id="dashboardMessage"></p>
+      </section>
+    </main>
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <footer>
+      <p>
+        CloudLab &copy; 2026 | Measure Your Progress. Improve Your Learning.
+      </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="app.js"></script>
+  </body>
+</html>

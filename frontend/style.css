@@ -1,0 +1,606 @@
+/* =========================================
+   CLOUDLAB - FRIENDLY LEARNING HUB
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #5367e8;
+    --primary-dark: #4052ca;
+    --navy: #202c55;
+    --background: #f5f6ff;
+    --surface: #ffffff;
+    --text: #26324b;
+    --muted: #77819a;
+    --border: #e7e9f3;
+    --input-bg: #fafbff;
+    --purple: #8668d9;
+    --teal: #36a995;
+    --orange: #e9a04c;
+    --radius: 18px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #e9eaff 0, transparent 28%),
+        radial-gradient(circle at 90% 30%, #e4f5ff 0, transparent 25%),
+        var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--navy);
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(42, 54, 100, 0.05);
+}
+
+.navbar h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--primary);
+}
+
+.navbar span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.navbar button {
+    margin: 0;
+}
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 38px auto;
+}
+
+.panel {
+    background: var(--surface);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 28px rgba(45, 55, 100, 0.045);
+}
+
+.login-panel {
+    max-width: 440px;
+    margin: 45px auto;
+    padding: 35px;
+}
+
+.login-panel h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.login-panel > p {
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   HEADINGS AND TEXT
+========================================= */
+
+h2 {
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 10px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--navy);
+}
+
+h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 24px 0 12px;
+    color: var(--navy);
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* =========================================
+   FORMS AND INPUTS
+========================================= */
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 13px;
+    font-weight: 650;
+    color: #46516d;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dfe3f0;
+    border-radius: 11px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input,
+select {
+    min-height: 44px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(83, 103, 232, 0.11);
+}
+
+input[type="file"] {
+    padding: 10px;
+    background: white;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 14px rgba(83, 103, 232, 0.2);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#loginForm button,
+#registerForm button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.login-panel > button {
+    width: 100%;
+}
+
+/* =========================================
+   WELCOME AREA
+========================================= */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 32px;
+    margin-bottom: 26px;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #e9eaff, #edf6ff 65%, #f4efff);
+    border: 1px solid #e2e6ff;
+}
+
+.welcome::after {
+    content: "✦";
+    position: absolute;
+    right: 42px;
+    top: 4px;
+    font-size: 100px;
+    color: rgba(83, 103, 232, 0.10);
+    pointer-events: none;
+}
+
+.welcome h2 {
+    font-size: 28px;
+}
+
+.welcome p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* =========================================
+   STUDENT DASHBOARD
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.dashboard-grid > .panel {
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-grid > .panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(45, 55, 100, 0.09);
+}
+
+.dashboard-grid > .panel:nth-child(1) {
+    border-top: 4px solid #7c79e8;
+}
+
+.dashboard-grid > .panel:nth-child(2) {
+    border-top: 4px solid #42b5a0;
+}
+
+.dashboard-grid > .panel:nth-child(3) {
+    border-top: 4px solid #efa85c;
+}
+
+.dashboard-grid > .panel > p {
+    min-height: 42px;
+}
+
+/* =========================================
+   SUBJECT BUTTONS
+========================================= */
+
+.subject-button {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 14px 16px;
+    margin: 10px 0;
+    background: #f0efff;
+    color: #5147a8;
+    border: 1px solid #e4e0ff;
+    border-radius: 13px;
+}
+
+.subject-button:hover {
+    background: #e5e2ff;
+    color: #41368f;
+    box-shadow: none;
+}
+
+/* =========================================
+   QUIZ LIST
+========================================= */
+
+#quizzesList button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    margin: 8px 0;
+    background: #eaf8f5;
+    color: #237d70;
+    border: 1px solid #d7f0e9;
+    padding: 13px 15px;
+}
+
+#quizzesList button:hover {
+    background: #dff3ed;
+    color: #17685e;
+    box-shadow: none;
+}
+
+/* =========================================
+   TOPICS, RESOURCES AND ATTEMPTS
+========================================= */
+
+.result-item {
+    padding: 15px 16px;
+    margin-top: 12px;
+    background: #f9faff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.result-item:hover {
+    background: #f2f4ff;
+    border-color: #d9ddfa;
+}
+
+.result-item p {
+    margin: 8px 0;
+}
+
+.result-item small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#subjectsList > h3 {
+    margin-top: 22px;
+}
+
+#subjectsList > button {
+    margin-bottom: 10px;
+}
+
+#subjectsList .result-item button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+#subjectsList .result-item button:not(.subject-button) {
+    background: #eeeefe;
+    color: #5147a8;
+}
+
+#subjectsList .result-item button:not(.subject-button):hover {
+    background: #e1e0ff;
+    box-shadow: none;
+}
+
+/* =========================================
+   ADMIN MANAGEMENT
+========================================= */
+
+#adminSection {
+    margin-top: 30px;
+    padding: 30px;
+}
+
+#adminSection > h2 {
+    margin-bottom: 6px;
+}
+
+#adminSection > p {
+    margin-bottom: 20px;
+}
+
+/* Two-column admin form layout */
+
+#adminSection > .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#adminSection .dashboard-grid > .panel {
+    padding: 21px;
+    background: #fcfcff;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+#adminSection .dashboard-grid > .panel:hover {
+    transform: none;
+    box-shadow: 0 5px 16px rgba(45, 55, 100, 0.06);
+}
+
+#adminSection form {
+    margin-top: 12px;
+}
+
+#adminSection form button {
+    margin-top: 17px;
+}
+
+#adminSection form p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+/* =========================================
+   QUIZ TAKING SECTION
+========================================= */
+
+#quizSection {
+    margin-top: 28px;
+    padding: 30px;
+}
+
+#quizTitle {
+    margin-bottom: 22px;
+}
+
+#questionsContainer {
+    display: grid;
+    gap: 17px;
+}
+
+#questionsContainer .result-item {
+    padding: 21px;
+    background: #fbfbff;
+}
+
+#questionsContainer h3 {
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+#questionsContainer label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 7px 0;
+    background: white;
+    border: 1px solid #e8eaf3;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+#questionsContainer label:hover {
+    background: #f2f3ff;
+    border-color: #cdd2ff;
+}
+
+#questionsContainer input[type="radio"] {
+    accent-color: var(--primary);
+}
+
+#quizResult {
+    margin-top: 20px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   MESSAGES AND HIDDEN ELEMENTS
+========================================= */
+
+#loginMessage,
+#registerMessage,
+#dashboardMessage {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    margin-top: 55px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: 94%;
+        margin: 24px auto;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar span {
+        width: 100%;
+        order: 3;
+    }
+
+    .dashboard-grid,
+    #adminSection > .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .welcome::after {
+        right: 15px;
+        font-size: 75px;
+    }
+
+    #adminSection {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 21px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    .login-panel {
+        padding: 24px;
+    }
+}
