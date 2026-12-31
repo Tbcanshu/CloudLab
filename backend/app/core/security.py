@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -17,7 +18,11 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY is missing from .env")
+
 bearer_scheme = HTTPBearer()
+
 
 def get_db():
     db = SessionLocal()
@@ -25,15 +30,17 @@ def get_db():
         yield db
     finally:
         db.close()
-        
+
+
 def get_current_user(
-        credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     db: Session = Depends(get_db)
 ):
     token = credentials.credentials
+
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Could not validate credentials",
+        detail="Could not validate access token",
         headers={"WWW-Authenticate": "Bearer"}
     )
 
@@ -44,16 +51,21 @@ def get_current_user(
             algorithms=[ALGORITHM]
         )
 
+        if payload.get("type") != "access":
+            raise credentials_exception
+
         user_id = payload.get("sub")
 
         if user_id is None:
             raise credentials_exception
 
-    except jwt.InvalidTokenError:
+        user_id = int(user_id)
+
+    except (jwt.InvalidTokenError, ValueError):
         raise credentials_exception
 
     user = db.query(User).filter(
-        User.id == int(user_id)
+        User.id == user_id
     ).first()
 
     if user is None:

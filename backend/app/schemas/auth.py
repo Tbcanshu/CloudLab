@@ -16,8 +16,8 @@ class UserRegister(BaseModel):
         min_length=8,
         max_length=128
     )
-    
-    
+
+
 class UserLogin(BaseModel):
     email: EmailStr
 
@@ -27,3 +27,6 @@ class UserLogin(BaseModel):
         max_length=128
     )
 
+
+class RefreshRequest(BaseModel):
+    refresh_token: str

@@ -1,11 +1,21 @@
-from fastapi import APIRouter, Depends, status
+
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.database.connection import SessionLocal
-from app.schemas.auth import UserRegister, UserLogin
-from app.services.auth import register_user, login_user, create_access_token
-from app.core.security import get_current_user
+from app.core.security import get_db, get_current_user
 from app.core.permissions import require_admin
+
+from app.schemas.auth import UserRegister, UserLogin, RefreshRequest
+
+from app.services.auth import (
+    register_user,
+    login_user,
+    create_access_token,
+    create_refresh_token,
+    verify_refresh_token
+)
+
+from app.models.models import User
 
 router = APIRouter(
     prefix="/auth",
@@ -13,18 +23,7 @@ router = APIRouter(
 )
 
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-@router.post(
-    "/register",
-    status_code=status.HTTP_201_CREATED
-)
+@router.post("/register", status_code=status.HTTP_201_CREATED)
 def register(
     user_data: UserRegister,
     db: Session = Depends(get_db)
@@ -50,10 +49,12 @@ def login(
     user = login_user(user_data, db)
 
     access_token = create_access_token(user.id)
+    refresh_token = create_refresh_token(user.id)
 
     return {
         "message": "Login successful",
         "access_token": access_token,
+        "refresh_token": refresh_token,
         "token_type": "bearer",
         "user": {
             "id": user.id,
@@ -62,10 +63,36 @@ def login(
             "role": user.role
         }
     }
-    
+
+
+@router.post("/refresh")
+def refresh_access_token(
+    token_data: RefreshRequest,
+    db: Session = Depends(get_db)
+):
+    user_id = verify_refresh_token(token_data.refresh_token)
+
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="User no longer exists"
+        )
+
+    new_access_token = create_access_token(user.id)
+
+    return {
+        "access_token": new_access_token,
+        "token_type": "bearer"
+    }
+
+
 @router.get("/me")
 def get_my_profile(
-    current_user = Depends(get_current_user)
+    current_user=Depends(get_current_user)
 ):
     return {
         "id": current_user.id,
@@ -74,10 +101,11 @@ def get_my_profile(
         "role": current_user.role,
         "created_at": current_user.created_at
     }
-    
+
+
 @router.get("/admin-test")
 def admin_test(
-    current_user = Depends(require_admin)
+    current_user=Depends(require_admin)
 ):
     return {
         "message": "Welcome, Admin!",

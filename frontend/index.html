@@ -2,446 +2,581 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>CloudLab | Learning Hub</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7ff" />
+    <title>CloudLab — Student Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-    <!-- ===================================== -->
-    <!-- NAVIGATION -->
-    <!-- ===================================== -->
-
-    <header class="navbar">
-      <h1>CloudLab</h1>
-
-      <span>Exam Revision and Learning Resource Hub</span>
-
-      <button id="logoutBtn" class="hidden" type="button" onclick="logout()">
-        Logout
-      </button>
+    <header class="topbar">
+      <a
+        class="brand"
+        href="#"
+        onclick="
+          go('dashboard');
+          return false;
+        "
+        ><span class="brand-mark">C</span
+        ><span>CloudLab<small>STUDENT HUB</small></span></a
+      >
+      <div class="topbar-right">
+        <span id="topbarUser" class="user-chip hidden"
+          ><span class="avatar" id="userInitials">CL</span
+          ><span id="userShortName">Student</span></span
+        >
+        <button
+          id="logoutBtn"
+          class="btn btn-quiet hidden"
+          type="button"
+          onclick="logout()"
+        >
+          Log out
+        </button>
+      </div>
     </header>
 
-    <main class="container">
-      <!-- ===================================== -->
-      <!-- LOGIN SECTION -->
-      <!-- ===================================== -->
-
-      <section id="loginSection" class="panel login-panel">
-        <h2>Welcome Back</h2>
-
-        <p>Sign in to continue learning.</p>
-
-        <form id="loginForm">
-          <label for="email">Email Address</label>
-
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            required
-          />
-
-          <label for="password">Password</label>
-
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            required
-          />
-
-          <button type="submit">Login</button>
-
-          <p id="loginMessage"></p>
-        </form>
-
-        <hr />
-
-        <p>Don't have an account?</p>
-
-        <button type="button" onclick="showRegister()">
-          Create Student Account
-        </button>
-      </section>
-
-      <!-- ===================================== -->
-      <!-- REGISTRATION SECTION -->
-      <!-- ===================================== -->
-
-      <section id="registerSection" class="panel login-panel hidden">
-        <h2>Create Student Account</h2>
-
-        <p>Join CloudLab and start learning.</p>
-
-        <form id="registerForm">
-          <label for="regName">Full Name</label>
-
-          <input
-            type="text"
-            id="regName"
-            placeholder="Enter your full name"
-            required
-            minlength="2"
-            maxlength="100"
-          />
-
-          <label for="regEmail">Email Address</label>
-
-          <input
-            type="email"
-            id="regEmail"
-            placeholder="Enter your email"
-            required
-          />
-
-          <label for="regPassword">Password</label>
-
-          <input
-            type="password"
-            id="regPassword"
-            placeholder="Minimum 8 characters"
-            required
-            minlength="8"
-            maxlength="128"
-          />
-
-          <button type="submit">Register</button>
-
-          <p id="registerMessage"></p>
-        </form>
-
-        <button type="button" onclick="showLogin()">Back to Login</button>
-      </section>
-
-      <!-- ===================================== -->
-      <!-- MAIN DASHBOARD -->
-      <!-- ===================================== -->
-
-      <section id="dashboardSection" class="hidden">
-        <div class="welcome">
-          <h2 id="welcomeMessage">Welcome!</h2>
-
-          <p id="roleMessage"></p>
+    <div id="authShell" class="auth-shell">
+      <section id="loginSection" class="auth-card">
+        <div class="auth-art">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-book">✦</div>
+          <p>LEARN AT YOUR OWN PACE</p>
+          <h2>Your next<br />chapter starts here.</h2>
+          <span>One focused session at a time.</span>
         </div>
-
-        <!-- ===================================== -->
-        <!-- DASHBOARD CARDS -->
-        <!-- ===================================== -->
-
-        <div class="dashboard-grid">
-          <!-- SUBJECTS -->
-
-          <div class="panel">
-            <h3>Subjects</h3>
-
-            <p>Explore your learning subjects and topics.</p>
-
-            <button type="button" onclick="loadSubjects()">
-              View Subjects
+        <div class="auth-form-wrap">
+          <div class="eyebrow">WELCOME BACK</div>
+          <h1>Sign in to CloudLab</h1>
+          <p class="muted">
+            Pick up where you left off and keep making progress.
+          </p>
+          <form id="loginForm" class="form-stack">
+            <label
+              >Email address<input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            /></label>
+            <label
+              >Password<input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            /></label>
+            <button class="btn btn-primary btn-full" type="submit">
+              Sign in <span>→</span>
             </button>
-
-            <div id="subjectsList"></div>
-          </div>
-
-          <!-- QUIZZES -->
-
-          <div class="panel">
-            <h3>Quizzes</h3>
-
-            <p>Practise and test your knowledge.</p>
-
-            <button type="button" onclick="loadQuizzes()">View Quizzes</button>
-
-            <div id="quizzesList"></div>
-          </div>
-
-          <!-- PERFORMANCE -->
-
-          <div class="panel">
-            <h3>My Performance</h3>
-
-            <p>Review your previous quiz attempts.</p>
-
-            <button type="button" onclick="loadAttempts()">
-              View Attempts
-            </button>
-
-            <div id="attemptsList"></div>
-          </div>
-        </div>
-
-        <!-- ===================================== -->
-        <!-- QUIZ TAKING SECTION -->
-        <!-- ===================================== -->
-
-        <section id="quizSection" class="panel hidden">
-          <h2 id="quizTitle">Take Quiz</h2>
-
-          <form id="quizForm">
-            <div id="questionsContainer"></div>
-
-            <button type="submit">Submit Answers</button>
+            <p id="loginMessage" class="form-message" aria-live="polite"></p>
           </form>
+          <p class="auth-switch">
+            New to CloudLab?
+            <button type="button" class="text-button" onclick="showRegister()">
+              Create a student account
+            </button>
+          </p>
+        </div>
+      </section>
+      <section id="registerSection" class="auth-card hidden">
+        <div class="auth-art">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-book">✦</div>
+          <p>MAKE ROOM TO GROW</p>
+          <h2>Build a habit<br />of learning.</h2>
+          <span>Your learning space, all in one place.</span>
+        </div>
+        <div class="auth-form-wrap">
+          <div class="eyebrow">GET STARTED</div>
+          <h1>Create your account</h1>
+          <p class="muted">Join CloudLab and start learning with structure.</p>
+          <form id="registerForm" class="form-stack">
+            <label
+              >Full name<input
+                type="text"
+                id="regName"
+                placeholder="Your full name"
+                minlength="2"
+                maxlength="100"
+                required
+            /></label>
+            <label
+              >Email address<input
+                type="email"
+                id="regEmail"
+                placeholder="you@example.com"
+                required
+            /></label>
+            <label
+              >Password<input
+                type="password"
+                id="regPassword"
+                placeholder="At least 8 characters"
+                minlength="8"
+                maxlength="128"
+                required
+            /></label>
+            <button class="btn btn-primary btn-full" type="submit">
+              Create account <span>→</span>
+            </button>
+            <p id="registerMessage" class="form-message" aria-live="polite"></p>
+          </form>
+          <p class="auth-switch">
+            Already registered?
+            <button type="button" class="text-button" onclick="showLogin()">
+              Sign in
+            </button>
+          </p>
+        </div>
+      </section>
+    </div>
 
-          <div id="quizResult"></div>
-
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav">
           <button
-            type="button"
-            onclick="
-              document.getElementById('quizSection').classList.add('hidden')
-            "
+            data-nav="dashboard"
+            class="nav-link active"
+            onclick="go('dashboard')"
           >
-            Close Quiz
+            <span>⌂</span>Dashboard
           </button>
-        </section>
+          <button data-nav="subjects" class="nav-link" onclick="go('subjects')">
+            <span>▤</span>My Subjects
+          </button>
+          <button data-nav="quizzes" class="nav-link" onclick="go('quizzes')">
+            <span>✓</span>Quizzes
+          </button>
+          <button
+            data-nav="performance"
+            class="nav-link"
+            onclick="go('performance')"
+          >
+            <span>↗</span>My Performance
+          </button>
+          <button
+            id="adminNav"
+            data-nav="admin"
+            class="nav-link hidden"
+            onclick="go('admin')"
+          >
+            <span>⚙</span>Content Management
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Keep showing up. Your progress follows.</p>
+        </div>
+        <div class="side-footer">CLOUDLAB · LEARNING HUB</div>
+      </aside>
 
-        <!-- ===================================== -->
-        <!-- ADMINISTRATOR MANAGEMENT -->
-        <!-- ===================================== -->
-
-        <section id="adminSection" class="panel hidden">
-          <h2>Administrator Management</h2>
-
-          <p>Manage CloudLab learning content.</p>
-
-          <div class="dashboard-grid">
-            <!-- ===================================== -->
-            <!-- CREATE SUBJECT -->
-            <!-- ===================================== -->
-
-            <div class="panel">
-              <h3>Create Subject</h3>
-
-              <form id="subjectForm">
-                <label for="subjectName"> Subject Name </label>
-
-                <input
-                  type="text"
-                  id="subjectName"
-                  required
-                  minlength="2"
-                  maxlength="100"
-                />
-
-                <label for="subjectDescription"> Description </label>
-
-                <textarea
-                  id="subjectDescription"
-                  placeholder="Enter subject description"
-                ></textarea>
-
-                <button type="submit">Add Subject</button>
-              </form>
-
-              <p id="subjectMessage"></p>
+      <main class="main-content">
+        <section id="dashboardPage" class="page">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR LEARNING SPACE</div>
+              <h1 id="welcomeMessage">Good to see you.</h1>
+              <p id="roleMessage" class="muted">
+                A little progress today goes a long way.
+              </p>
             </div>
-
-            <!-- ===================================== -->
-            <!-- CREATE TOPIC -->
-            <!-- ===================================== -->
-
-            <div class="panel">
-              <h3>Create Topic</h3>
-
-              <form id="topicForm">
-                <label for="topicName"> Topic Name </label>
-
-                <input
-                  type="text"
-                  id="topicName"
-                  required
-                  minlength="2"
-                  maxlength="100"
-                />
-
-                <label for="topicDescription"> Description </label>
-
-                <textarea
-                  id="topicDescription"
-                  placeholder="Enter topic description"
-                ></textarea>
-
-                <label for="topicSubjectId"> Select Subject </label>
-
-                <select id="topicSubjectId" required>
-                  <option value="">Loading subjects...</option>
-                </select>
-
-                <button type="submit">Add Topic</button>
-              </form>
-
-              <p id="topicMessage"></p>
+            <button class="btn btn-primary" onclick="go('subjects')">
+              Browse subjects <span>→</span>
+            </button>
+          </div>
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <span class="hero-tag">YOUR LEARNING JOURNEY</span>
+              <h2>Make today a<br /><em>learning day.</em></h2>
+              <p>
+                Explore your modules, practise what you know, and build
+                confidence one topic at a time.
+              </p>
+              <button class="btn btn-light" onclick="go('subjects')">
+                Explore subjects <span>→</span>
+              </button>
             </div>
-
-            <!-- ===================================== -->
-            <!-- CREATE QUIZ -->
-            <!-- ===================================== -->
-
-            <div class="panel">
-              <h3>Create Quiz</h3>
-
-              <form id="quizFormAdmin">
-                <label for="quizTitleInput"> Quiz Title </label>
-
-                <input
-                  type="text"
-                  id="quizTitleInput"
-                  required
-                  minlength="2"
-                  maxlength="200"
-                />
-
-                <label for="quizDescription"> Description </label>
-
-                <textarea
-                  id="quizDescription"
-                  placeholder="Enter quiz description"
-                ></textarea>
-
-                <label for="quizSubjectSelect"> Select Subject </label>
-
-                <select id="quizSubjectSelect" required>
-                  <option value="">Choose a subject</option>
-                </select>
-
-                <label for="quizTopicId"> Select Topic </label>
-
-                <select id="quizTopicId" required disabled>
-                  <option value="">Select a subject first</option>
-                </select>
-
-                <button type="submit">Add Quiz</button>
-              </form>
-
-              <p id="quizMessage"></p>
+            <div class="hero-illustration">
+              <div class="hero-sun"></div>
+              <div class="hero-book book-back"></div>
+              <div class="hero-book book-front"><span>CL</span></div>
+              <div class="hero-spark spark-a">✦</div>
+              <div class="hero-spark spark-b">✧</div>
             </div>
-
-            <!-- ===================================== -->
-            <!-- UPLOAD LEARNING RESOURCE -->
-            <!-- ===================================== -->
-
-            <div class="panel">
-              <h3>Upload Learning Resource</h3>
-
-              <p>Upload PDF, Word or PowerPoint learning materials.</p>
-
-              <form id="resourceForm">
-                <label for="resourceTitle"> Resource Title </label>
-
-                <input
-                  type="text"
-                  id="resourceTitle"
-                  required
-                  minlength="2"
-                  maxlength="200"
-                />
-
-                <label for="resourceDescription"> Description </label>
-
-                <textarea
-                  id="resourceDescription"
-                  placeholder="Enter resource description"
-                ></textarea>
-
-                <label for="resourceTopicId"> Select Topic </label>
-
-                <select id="resourceTopicId" required>
-                  <option value="">Choose a topic</option>
-                </select>
-
-                <label for="resourceFile"> Choose File </label>
-
-                <input
-                  type="file"
-                  id="resourceFile"
-                  accept=".pdf,.doc,.docx,.ppt,.pptx"
-                  required
-                />
-
-                <button type="submit">Upload Resource</button>
-              </form>
-
-              <p id="resourceMessage"></p>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon purple">▤</span>
+              <div>
+                <span class="stat-label">Available subjects</span
+                ><strong id="statSubjects">—</strong
+                ><small>Modules to explore</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon blue">✓</span>
+              <div>
+                <span class="stat-label">Available quizzes</span
+                ><strong id="statQuizzes">—</strong
+                ><small>Practice opportunities</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon teal">↗</span>
+              <div>
+                <span class="stat-label">Quiz attempts</span
+                ><strong id="statAttempts">—</strong
+                ><small>Your learning activity</small>
+              </div>
+            </article>
+          </div>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div>
+              <h2>Explore your subjects</h2>
             </div>
-
-            <!-- ===================================== -->
-            <!-- ADD QUIZ QUESTION -->
-            <!-- ===================================== -->
-
-            <div class="panel">
-              <h3>Add Quiz Question</h3>
-
-              <form id="questionForm">
-                <label for="questionQuizId"> Select Quiz </label>
-
-                <select id="questionQuizId" required>
-                  <option value="">Choose a quiz</option>
-                </select>
-
-                <label for="questionText"> Question </label>
-
-                <textarea
-                  id="questionText"
-                  required
-                  minlength="5"
-                  placeholder="Enter your question"
-                ></textarea>
-
-                <label for="questionOptions"> Options (one per line) </label>
-
-                <textarea
-                  id="questionOptions"
-                  required
-                  placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"
-                ></textarea>
-
-                <label for="correctAnswer"> Correct Answer </label>
-
-                <input
-                  type="text"
-                  id="correctAnswer"
-                  required
-                  placeholder="Enter the exact correct option"
-                />
-
-                <label for="questionExplanation"> Explanation </label>
-
-                <textarea
-                  id="questionExplanation"
-                  placeholder="Explain why this answer is correct"
-                ></textarea>
-
-                <button type="submit">Add Question</button>
-              </form>
-
-              <p id="questionMessage"></p>
+            <button class="btn btn-outline btn-small" onclick="go('subjects')">
+              View all subjects
+            </button>
+          </div>
+          <div id="dashboardSubjects" class="subject-grid compact-grid">
+            <div class="loading-card">Loading your subjects…</div>
+          </div>
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">KEEP PRACTISING</div>
+              <h2>Recent quiz activity</h2>
             </div>
+            <button class="text-button" onclick="go('performance')">
+              View performance →
+            </button>
+          </div>
+          <div id="dashboardAttempts" class="activity-list">
+            <div class="loading-card">Loading activity…</div>
           </div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- DASHBOARD MESSAGES -->
-        <!-- ===================================== -->
+        <section id="subjectsPage" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">LEARN SOMETHING NEW</div>
+              <h1>My Subjects</h1>
+              <p class="muted">
+                Choose a subject to see its topics, study resources, and
+                practice quizzes.
+              </p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span>⌕</span
+              ><input
+                id="subjectSearch"
+                type="search"
+                placeholder="Search your subjects…"
+                oninput="filterSubjects()"
+              />
+            </div>
+            <span id="subjectCount" class="muted small"></span>
+          </div>
+          <div id="subjectsPageList" class="subject-grid">
+            <div class="loading-card">Loading subjects…</div>
+          </div>
+        </section>
 
-        <p id="dashboardMessage"></p>
-      </section>
-    </main>
+        <section id="subjectDetailPage" class="page hidden">
+          <button class="back-link" onclick="go('subjects')">
+            ← Back to subjects
+          </button>
+          <div id="subjectDetailContent"></div>
+        </section>
 
-    <!-- ===================================== -->
-    <!-- FOOTER -->
-    <!-- ===================================== -->
+        <section id="topicDetailPage" class="page hidden">
+          <button class="back-link" id="backToSubject" onclick="go('subjects')">
+            ← Back to subject
+          </button>
+          <div id="topicDetailContent"></div>
+        </section>
 
-    <footer>
-      <p>
-        CloudLab &copy; 2026 | Measure Your Progress. Improve Your Learning.
-      </p>
+        <section id="quizzesPage" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">TEST YOUR UNDERSTANDING</div>
+              <h1>Quizzes</h1>
+              <p class="muted">
+                Practice with quizzes connected to your learning topics.
+              </p>
+            </div>
+          </div>
+          <div id="quizzesList" class="quiz-grid">
+            <div class="loading-card">Loading quizzes…</div>
+          </div>
+        </section>
+
+        <section id="performancePage" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR LEARNING JOURNEY</div>
+              <h1>My Performance</h1>
+              <p class="muted">
+                Review your previous attempts and keep track of your practice.
+              </p>
+            </div>
+          </div>
+          <div id="performanceSummary" class="stats-grid"></div>
+          <div class="section-heading">
+            <div>
+              <h2>Recent attempts</h2>
+              <p class="muted">Your submitted quiz history.</p>
+            </div>
+          </div>
+          <div id="attemptsList" class="activity-list">
+            <div class="loading-card">Loading attempts…</div>
+          </div>
+        </section>
+
+        <section id="quizPage" class="page hidden">
+          <button class="back-link" id="quizBackButton" onclick="go('quizzes')">
+            ← Back to quizzes
+          </button>
+          <div class="quiz-shell">
+            <div class="eyebrow">PRACTICE SESSION</div>
+            <h1 id="quizTitle">Take Quiz</h1>
+            <p class="muted">
+              Choose the best answer for each question, then submit when you're
+              ready.
+            </p>
+            <form id="quizForm">
+              <div id="questionsContainer"></div>
+              <button class="btn btn-primary" type="submit">
+                Submit answers <span>→</span>
+              </button>
+            </form>
+            <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="adminPage" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">ADMINISTRATOR WORKSPACE</div>
+              <h1>Content Management</h1>
+              <p class="muted">
+                Create and organise the learning content available in CloudLab.
+              </p>
+            </div>
+          </div>
+          <div class="admin-grid">
+            <article class="admin-card">
+              <div class="admin-card-head">
+                <span class="stat-icon purple">▤</span>
+                <div>
+                  <h2>Create subject</h2>
+                  <p>Add a new learning module.</p>
+                </div>
+              </div>
+              <form id="subjectForm" class="form-stack">
+                <label
+                  >Subject name<input
+                    id="subjectName"
+                    required
+                    minlength="2"
+                    maxlength="100" /></label
+                ><label
+                  >Description<textarea
+                    id="subjectDescription"
+                    placeholder="Describe this subject"
+                  ></textarea></label
+                ><button class="btn btn-primary" type="submit">
+                  Add subject
+                </button>
+                <p id="subjectMessage" class="form-message"></p>
+              </form>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-head">
+                <span class="stat-icon blue">▦</span>
+                <div>
+                  <h2>Create topic</h2>
+                  <p>Organise content within a subject.</p>
+                </div>
+              </div>
+              <form id="topicForm" class="form-stack">
+                <label
+                  >Topic name<input
+                    id="topicName"
+                    required
+                    minlength="2"
+                    maxlength="100" /></label
+                ><label
+                  >Description<textarea id="topicDescription"></textarea></label
+                ><label
+                  >Subject<select id="topicSubjectId" required>
+                    <option value="">Choose a subject</option>
+                  </select></label
+                ><button class="btn btn-primary" type="submit">
+                  Add topic
+                </button>
+                <p id="topicMessage" class="form-message"></p>
+              </form>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-head">
+                <span class="stat-icon teal">✓</span>
+                <div>
+                  <h2>Create quiz</h2>
+                  <p>Attach a practice quiz to a topic.</p>
+                </div>
+              </div>
+              <form id="quizFormAdmin" class="form-stack">
+                <label
+                  >Quiz title<input
+                    id="quizTitleInput"
+                    required
+                    minlength="2"
+                    maxlength="200" /></label
+                ><label
+                  >Description<textarea id="quizDescription"></textarea></label
+                ><label
+                  >Subject<select id="quizSubjectSelect" required>
+                    <option value="">Choose a subject</option>
+                  </select></label
+                ><label
+                  >Topic<select id="quizTopicId" required disabled>
+                    <option value="">Select a subject first</option>
+                  </select></label
+                ><button class="btn btn-primary" type="submit">Add quiz</button>
+                <p id="quizMessage" class="form-message"></p>
+              </form>
+            </article>
+            <article class="admin-card">
+              <div class="admin-card-head">
+                <span class="stat-icon orange">⇧</span>
+                <div>
+                  <h2>Upload resource</h2>
+                  <p>Share a document with students.</p>
+                </div>
+              </div>
+              <form id="resourceForm" class="form-stack">
+                <label
+                  >Resource title<input
+                    id="resourceTitle"
+                    required
+                    minlength="2"
+                    maxlength="200" /></label
+                ><label
+                  >Description<textarea
+                    id="resourceDescription"
+                  ></textarea></label
+                ><label
+                  >Topic<select id="resourceTopicId" required>
+                    <option value="">Choose a topic</option>
+                  </select></label
+                ><label
+                  >File<input
+                    type="file"
+                    id="resourceFile"
+                    accept=".pdf,.doc,.docx,.ppt,.pptx"
+                    required /></label
+                ><button class="btn btn-primary" type="submit">
+                  Upload resource
+                </button>
+                <p id="resourceMessage" class="form-message"></p>
+              </form>
+            </article>
+            <article class="admin-card admin-wide">
+              <div class="admin-card-head">
+                <span class="stat-icon purple">?</span>
+                <div>
+                  <h2>Add quiz question</h2>
+                  <p>Create a multiple-choice question for an existing quiz.</p>
+                </div>
+              </div>
+              <form id="questionForm" class="form-stack admin-question-form">
+                <label
+                  >Quiz<select id="questionQuizId" required>
+                    <option value="">Choose a quiz</option>
+                  </select></label
+                ><label
+                  >Question<textarea
+                    id="questionText"
+                    required
+                    minlength="5"
+                    placeholder="Enter the question"
+                  ></textarea></label
+                ><label
+                  >Options (one per line)<textarea
+                    id="questionOptions"
+                    required
+                    placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"
+                  ></textarea></label
+                ><label
+                  >Correct answer<input
+                    id="correctAnswer"
+                    required
+                    placeholder="Exact matching option" /></label
+                ><label
+                  >Explanation<textarea
+                    id="questionExplanation"
+                    placeholder="Explain the correct answer"
+                  ></textarea></label
+                ><button class="btn btn-primary" type="submit">
+                  Add question
+                </button>
+                <p id="questionMessage" class="form-message"></p>
+              </form>
+            </article>
+          </div>
+          <p id="dashboardMessage" class="form-message"></p>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="subjectModal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalSubjectName"
+      onclick="if (event.target === this) closeSubjectModal();"
+    >
+      <div class="subject-modal">
+        <button
+          class="modal-close"
+          aria-label="Close"
+          onclick="closeSubjectModal()"
+        >
+          ×
+        </button>
+        <div class="modal-art"><span id="modalSubjectIcon">▤</span></div>
+        <div class="eyebrow">SUBJECT OVERVIEW</div>
+        <h2 id="modalSubjectName">Subject name</h2>
+        <p id="modalSubjectDescription" class="muted"></p>
+        <div class="modal-meta">
+          <span id="modalTopicCount">Topics</span
+          ><span>Structured learning</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="exploreSubjectBtn">
+          Explore subject <span>→</span>
+        </button>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <footer class="site-footer">
+      CloudLab © 2026 <span>Measure your progress. Improve your learning.</span>
     </footer>
-
-    <!-- JAVASCRIPT -->
-
     <script src="app.js"></script>
   </body>
 </html>
